@@ -1,8 +1,8 @@
 from http.server import HTTPServer
 from sys import argv
-from handler import RequestHandler
+from .handler import RequestHandler
 import ssl
-from database import get_connection_and_cursor
+from .database import get_connection_and_cursor
 from os import system, environ
 
 def start_api():

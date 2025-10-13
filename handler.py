@@ -3,7 +3,7 @@ from http import HTTPMethod, HTTPStatus
 import json
 from socketserver import BaseServer
 from typing import Callable
-from exceptions import APIError
+from .exceptions import APIError
 import traceback
 from urllib.parse import unquote_plus
 
@@ -60,7 +60,7 @@ class RequestHandler(BaseHTTPRequestHandler):
             self.end_headers()
 
             if isinstance(data, dict):
-                from common import ModelData
+                from .common import ModelData
 
                 for k, v in data.items():
                     if isinstance(v, ModelData):
@@ -95,7 +95,7 @@ class RequestHandler(BaseHTTPRequestHandler):
                             p, v = param.split("=")
                             params[unquote_plus(p)] = unquote_plus(v)
 
-                    from common import safe_run
+                    from .common import safe_run
 
                     return safe_run(func, (self,), {"params": params})
                 except ValueError as ve:

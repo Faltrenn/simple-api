@@ -1,5 +1,5 @@
 import mariadb
-from config import DB_CONFIG
+from .config import DB_CONFIG
 
 
 def get_connection_and_cursor() -> tuple[mariadb.Connection, mariadb.Cursor]:

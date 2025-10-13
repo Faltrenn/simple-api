@@ -2,9 +2,9 @@ from http import HTTPMethod
 import json
 from typing import List
 
-from database import get_connection_and_cursor
-from exceptions import ItemAlredyExistError, ItemNotFoundError, UnauthorizedError
-from handler import RequestHandler
+from .database import get_connection_and_cursor
+from .exceptions import ItemAlredyExistError, ItemNotFoundError, UnauthorizedError
+from .handler import RequestHandler
 from enum import Enum
 import inspect
 import functools
